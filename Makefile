@@ -70,13 +70,12 @@ release:
 
 release-automated:
 	@test -n "$(TAG)" || (echo "Set TAG, e.g. make release-automated TAG=v0.1.2" && exit 1)
-	@SHA=$$(git rev-parse origin/main); \
-	echo "Dispatching release workflow for $(TAG) @ $$SHA"; \
-	gh api repos/scriptmaster/super.client/dispatches \
-	  -f event_type=release \
-	  -f "client_payload[tag]=$(TAG)" \
-	  -f "client_payload[sha]=$$SHA"
-	@echo "Release workflow dispatched. Track: https://github.com/scriptmaster/super.client/actions"
+	@test -n "$(RELEASE_PAT)" || (echo "RELEASE_PAT is required (classic PAT with repo + workflow scopes for scriptmaster)" && exit 1)
+	@git fetch origin main
+	@git tag -fa "$(TAG)" -m "Release $(TAG)" origin/main
+	@git push "https://x-access-token:$(RELEASE_PAT)@github.com/scriptmaster/super.client.git" "$(TAG)" --force
+	@echo "Tag $(TAG) pushed — Release workflow should start automatically."
+	@echo "Track: https://github.com/scriptmaster/super.client/actions"
 
 release-package: build-cpp-windows build-api
 	@mkdir -p dist/windows dist/api

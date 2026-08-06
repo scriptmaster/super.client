@@ -36,15 +36,19 @@ make release-automated TAG=v0.1.2  # trigger GitHub Actions release (macOS/Windo
 
 ## Releases (automated)
 
-GitHub Actions builds **macOS**, **Windows**, and **API** binaries on each release.
+GitHub Actions builds **macOS**, **Windows**, and **API** binaries when a `v*` tag is pushed.
 
 ```bash
 make release-automated TAG=v0.1.2
 ```
 
-This dispatches the Release workflow, which creates the GitHub release and uploads all platform artifacts. Track progress at [Actions](https://github.com/scriptmaster/super.client/actions).
+Requires `RELEASE_PAT` — a [classic personal access token](https://github.com/settings/tokens) for the `scriptmaster` account with `repo` and `workflow` scopes. Add it as a Cursor Cloud secret named `RELEASE_PAT`.
 
-**Note:** The cloud-agent `GITHUB_TOKEN` cannot enable Actions or push release tags. Actions must be enabled once on the repository (Settings → Actions). After that, `make release-automated` is fully automated — no manual uploads.
+### Why Actions looked disabled
+
+1. **Actions were off** until enabled on the repo (one-time, under **Settings → Actions**).
+2. **The cloud agent token (`cursor[bot]`) cannot trigger workflows** — GitHub blocks tag pushes, branch pushes, and `repository_dispatch` from app/integration tokens to prevent loops.
+3. **`RELEASE_PAT` fixes this** — tag pushes made with your personal token trigger the Release workflow automatically. No manual uploads.
 
 ## macOS download (v0.1.0)
 
