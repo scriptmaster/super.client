@@ -76,11 +76,13 @@ jobs:
           cmake --build build-windows --config Release --parallel
 
       - name: Package Windows binary
-        shell: bash
+        shell: pwsh
         run: |
-          mkdir -p dist/windows
-          cp bin/windows/Sheriff.SuperClient.Cpp.exe dist/windows/
-          powershell Compress-Archive -Path dist/windows/Sheriff.SuperClient.Cpp.exe -DestinationPath dist/windows/Sheriff.SuperClient.Cpp-windows.zip -Force
+          New-Item -ItemType Directory -Force -Path dist/windows | Out-Null
+          $exe = Get-ChildItem -Path bin/windows, build-windows -Recurse -Filter Sheriff.SuperClient.Cpp.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "Sheriff.SuperClient.Cpp.exe not found" }
+          Copy-Item $exe.FullName dist/windows/
+          Compress-Archive -Path dist/windows/Sheriff.SuperClient.Cpp.exe -DestinationPath dist/windows/Sheriff.SuperClient.Cpp-windows.zip -Force
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
