@@ -5,6 +5,13 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Git tag to build and attach to the release"
+        required: true
+        default: "v0.1.1"
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -14,6 +21,8 @@ jobs:
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
 
       - name: Install dependencies
         run: brew install cmake
@@ -43,6 +52,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
 
       - name: Build Windows binary
         run: |
@@ -66,6 +77,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
 
       - uses: actions/setup-go@v5
         with:
@@ -84,18 +97,17 @@ jobs:
     needs: [build-macos, build-windows, build-api]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           path: artifacts
 
-      - name: Create GitHub Release
+      - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
           files: |
             artifacts/macos/*
             artifacts/windows/*
             artifacts/api/*
-          generate_release_notes: true
+          generate_release_notes: false
