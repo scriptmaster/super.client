@@ -1,21 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-include(FetchContent)
-
-set(SDL_SHARED OFF CACHE BOOL "Build SDL3 as static library" FORCE)
-set(SDL_STATIC ON CACHE BOOL "Build SDL3 as static library" FORCE)
-set(SDL_TEST OFF CACHE BOOL "Disable SDL3 tests" FORCE)
-
-FetchContent_Declare(
-  SDL3
-  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-  GIT_TAG release-3.2.8
-  GIT_SHALLOW TRUE
-)
-
-FetchContent_MakeAvailable(SDL3)
-
-include(${CMAKE_CURRENT_SOURCE_DIR}/SuperClient.deps.cmake)
+include(${CMAKE_CURRENT_SOURCE_DIR}/deps.cmake)
 
 add_executable(Sheriff.SuperClient.Cpp
   src/main.cpp
@@ -33,8 +18,11 @@ target_include_directories(Sheriff.SuperClient.Cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/Models
 )
 
-superclient_link_lib(Sheriff.SuperClient.Cpp)
-target_link_libraries(Sheriff.SuperClient.Cpp PRIVATE SDL3::SDL3-static)
+target_link_libraries(Sheriff.SuperClient.Cpp
+  PRIVATE
+    Sheriff::SuperClient::Lib
+    SDL3::SDL3-static
+)
 
 set_target_properties(Sheriff.SuperClient.Cpp PROPERTIES
   OUTPUT_NAME "Sheriff.SuperClient.Cpp"

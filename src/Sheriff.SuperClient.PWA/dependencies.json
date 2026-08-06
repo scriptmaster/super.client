@@ -1,0 +1,9 @@
+{
+  "js": [
+    "https://js.msheriff.com/sheriff.http.js"
+  ],
+  "css": [
+    "https://css.msheriff.com/static/emerald-v2.min.css",
+    "https://css.msheriff.com/static/emerald-showcase-theme.min.css"
+  ]
+}

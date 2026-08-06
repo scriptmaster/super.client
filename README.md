@@ -11,7 +11,7 @@ Multi-project workspace for **Sheriff.SuperClient** — native desktop client, s
 | `Sheriff.SuperClient.Api` | Go Fiber API | HTTP API for client integration |
 | `Sheriff.SuperClient.PWA` | Static web PWA | Installable web client (js.msheriff.com + css.msheriff.com) |
 
-The C++ app references the library via `NuGet.Config` + `SuperClient.deps.cmake` (dotnet-style project reference).
+C++ projects use split CMake: each project has `CMakeLists.txt` + `deps.cmake`. The root `cmake/` directory holds shared settings. The PWA lists CDN packages in `dependencies.json`.
 
 ## Build outputs
 
@@ -45,13 +45,20 @@ Download the latest macOS build from [GitHub Releases](https://github.com/script
 ## Structure
 
 ```
+cmake/
+  SuperClientDefaults.cmake
+CMakeLists.txt
 src/
   Sheriff.SuperClient.Lib/
+    CMakeLists.txt
+    deps.cmake
   Sheriff.SuperClient.Cpp/
+    CMakeLists.txt
+    deps.cmake
     Controllers/
     Views/
     Models/
-    NuGet.Config
   Sheriff.SuperClient.Api/
   Sheriff.SuperClient.PWA/
+    dependencies.json
 ```
