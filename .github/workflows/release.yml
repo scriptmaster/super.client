@@ -12,9 +12,24 @@ on:
         default: "v0.1.1"
   release:
     types: [published]
+  repository_dispatch:
+    types: [release]
 
 permissions:
   contents: write
+
+env:
+  RELEASE_REF: >-
+    ${{ github.event.client_payload.sha
+        || github.event.client_payload.tag
+        || github.event.release.tag_name
+        || inputs.tag
+        || github.ref }}
+  RELEASE_TAG: >-
+    ${{ github.event.client_payload.tag
+        || github.event.release.tag_name
+        || inputs.tag
+        || github.ref_name }}
 
 jobs:
   build-macos:
@@ -22,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+          ref: ${{ env.RELEASE_REF }}
 
       - name: Install dependencies
         run: brew install cmake
@@ -53,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+          ref: ${{ env.RELEASE_REF }}
 
       - name: Build Windows binary
         run: |
@@ -65,7 +80,7 @@ jobs:
         run: |
           mkdir -p dist/windows
           cp bin/windows/Sheriff.SuperClient.Cpp.exe dist/windows/
-          powershell Compress-Archive -Path dist/windows/Sheriff.SuperClient.Cpp.exe -DestinationPath dist/windows/Sheriff.SuperClient.Cpp-windows.zip
+          powershell Compress-Archive -Path dist/windows/Sheriff.SuperClient.Cpp.exe -DestinationPath dist/windows/Sheriff.SuperClient.Cpp-windows.zip -Force
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -78,7 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+          ref: ${{ env.RELEASE_REF }}
 
       - uses: actions/setup-go@v5
         with:
@@ -105,9 +120,10 @@ jobs:
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.event.client_payload.sha || github.sha }}
           files: |
             artifacts/macos/*
             artifacts/windows/*
             artifacts/api/*
-          generate_release_notes: false
+          generate_release_notes: true

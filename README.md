@@ -31,7 +31,20 @@ make build         # build C++ client + Go API
 make build-cpp     # CMake/SDL3 client only
 make build-api     # Fiber API only
 make test          # verify workspace + build API
+make release-automated TAG=v0.1.2  # trigger GitHub Actions release (macOS/Windows/API)
 ```
+
+## Releases (automated)
+
+GitHub Actions builds **macOS**, **Windows**, and **API** binaries on each release.
+
+```bash
+make release-automated TAG=v0.1.2
+```
+
+This dispatches the Release workflow, which creates the GitHub release and uploads all platform artifacts. Track progress at [Actions](https://github.com/scriptmaster/super.client/actions).
+
+**Note:** The cloud-agent `GITHUB_TOKEN` cannot enable Actions or push release tags. Actions must be enabled once on the repository (Settings → Actions). After that, `make release-automated` is fully automated — no manual uploads.
 
 ## macOS download (v0.1.0)
 

@@ -1,4 +1,4 @@
-.PHONY: install deps lint test verify build build-cpp build-api build-all clean release release-package release-upload
+.PHONY: install deps lint test verify build build-cpp build-api build-all clean release release-package release-upload release-automated
 
 BUILD_TYPE ?= Release
 BUILD_DIR ?= build
@@ -65,7 +65,18 @@ clean:
 	@rm -rf $(BUILD_DIR) $(BUILD_DIR)-macos $(BUILD_DIR)-windows
 
 release:
-	@echo "Use make release-package then make release-upload TAG=v0.1.1, or publish a GitHub release to trigger Actions."
+	@echo "Automated: make release-automated TAG=v0.x.y"
+	@echo "Fallback:  make release-package && make release-upload TAG=v0.x.y"
+
+release-automated:
+	@test -n "$(TAG)" || (echo "Set TAG, e.g. make release-automated TAG=v0.1.2" && exit 1)
+	@SHA=$$(git rev-parse origin/main); \
+	echo "Dispatching release workflow for $(TAG) @ $$SHA"; \
+	gh api repos/scriptmaster/super.client/dispatches \
+	  -f event_type=release \
+	  -f "client_payload[tag]=$(TAG)" \
+	  -f "client_payload[sha]=$$SHA"
+	@echo "Release workflow dispatched. Track: https://github.com/scriptmaster/super.client/actions"
 
 release-package: build-cpp-windows build-api
 	@mkdir -p dist/windows dist/api
