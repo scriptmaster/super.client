@@ -27,8 +27,10 @@ verify:
 	@test -d src/Sheriff.SuperClient.Lib
 	@test -d src/Sheriff.SuperClient.Api
 	@test -d src/Sheriff.SuperClient.PWA
-	@test -f src/Sheriff.SuperClient.Cpp/NuGet.Config
+	@test -f src/Sheriff.SuperClient.Lib/deps.cmake
+	@test -f src/Sheriff.SuperClient.Cpp/deps.cmake
 	@test -f src/Sheriff.SuperClient.PWA/index.html
+	@test -f cmake/SuperClientDefaults.cmake
 	@echo "super.client workspace verified"
 
 build: build-all
