@@ -1,5 +1,5 @@
 {
-  "name": "Sheriff.SuperClient.Pwa",
+  "name": "Sheriff.SuperClient.PWA",
   "short_name": "SuperClient",
   "description": "Sheriff SuperClient progressive web app",
   "start_url": "/",

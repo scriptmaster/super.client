@@ -9,6 +9,7 @@ Multi-project workspace for **Sheriff.SuperClient** — native desktop client, s
 | `Sheriff.SuperClient.Lib` | C++ library | Shared types and graphics helpers |
 | `Sheriff.SuperClient.Cpp` | C++ SDL3 app | Fullscreen client (MVC: Controllers, Views, Models) |
 | `Sheriff.SuperClient.Api` | Go Fiber API | HTTP API for client integration |
+| `Sheriff.SuperClient.PWA` | Static web PWA | Installable web client (js.msheriff.com + css.msheriff.com) |
 
 The C++ app references the library via `NuGet.Config` + `SuperClient.deps.cmake` (dotnet-style project reference).
 
@@ -52,4 +53,5 @@ src/
     Models/
     NuGet.Config
   Sheriff.SuperClient.Api/
+  Sheriff.SuperClient.PWA/
 ```
