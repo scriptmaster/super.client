@@ -42,13 +42,7 @@ GitHub Actions builds **macOS**, **Windows**, and **API** binaries when a `v*` t
 make release-automated TAG=v0.1.2
 ```
 
-Requires `RELEASE_PAT` — a [classic personal access token](https://github.com/settings/tokens) for the `scriptmaster` account with `repo` and `workflow` scopes. Add it as a Cursor Cloud secret named `RELEASE_PAT`.
-
-### Why Actions looked disabled
-
-1. **Actions were off** until enabled on the repo (one-time, under **Settings → Actions**).
-2. **The cloud agent token (`cursor[bot]`) cannot trigger workflows** — GitHub blocks tag pushes, branch pushes, and `repository_dispatch` from app/integration tokens to prevent loops.
-3. **`RELEASE_PAT` fixes this** — tag pushes made with your personal token trigger the Release workflow automatically. No manual uploads.
+Requires `RELEASE_PAT` only if tag pushes from the cloud agent stop triggering workflows. After Actions are enabled with read/write permissions, `make release-automated` works without it.
 
 ## macOS download (v0.1.0)
 
