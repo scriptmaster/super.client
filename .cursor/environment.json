@@ -1,5 +1,10 @@
 {
   "name": "super.client",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "user": "ubuntu",
   "install": "make install",
   "start": ""
 }
