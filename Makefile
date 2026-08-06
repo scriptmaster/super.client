@@ -1,4 +1,4 @@
-.PHONY: install deps lint test verify build build-cpp build-api build-all clean release
+.PHONY: install deps lint test verify build build-cpp build-api build-all clean release release-package release-upload
 
 BUILD_TYPE ?= Release
 BUILD_DIR ?= build
@@ -49,10 +49,10 @@ build-cpp-macos:
 	@cmake --build $(BUILD_DIR)-macos --config $(BUILD_TYPE) --parallel
 
 build-cpp-windows:
+	@command -v x86_64-w64-mingw32-g++ >/dev/null || (echo "Install mingw-w64 first: sudo apt-get install -y mingw-w64" && exit 1)
 	@cmake -S . -B $(BUILD_DIR)-windows \
 		-DCMAKE_BUILD_TYPE=$(BUILD_TYPE) \
-		-DCMAKE_SYSTEM_NAME=Windows \
-		-DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++
+		-DCMAKE_TOOLCHAIN_FILE=cmake/WindowsMingw.cmake
 	@cmake --build $(BUILD_DIR)-windows --config $(BUILD_TYPE) --parallel
 
 build-api:
@@ -65,4 +65,17 @@ clean:
 	@rm -rf $(BUILD_DIR) $(BUILD_DIR)-macos $(BUILD_DIR)-windows
 
 release:
-	@echo "Use GitHub Actions workflow release.yml to publish bin/macos and bin/windows artifacts."
+	@echo "Use make release-package then make release-upload TAG=v0.1.1, or publish a GitHub release to trigger Actions."
+
+release-package: build-cpp-windows build-api
+	@mkdir -p dist/windows dist/api
+	@cp bin/windows/Sheriff.SuperClient.Cpp.exe dist/windows/
+	@cd dist/windows && rm -f Sheriff.SuperClient.Cpp-windows.zip && zip Sheriff.SuperClient.Cpp-windows.zip Sheriff.SuperClient.Cpp.exe
+	@cp bin/api/Sheriff.SuperClient.Api dist/api/
+	@echo "Packaged dist/windows/Sheriff.SuperClient.Cpp-windows.zip and dist/api/Sheriff.SuperClient.Api"
+
+release-upload:
+	@test -n "$(TAG)" || (echo "Set TAG, e.g. make release-upload TAG=v0.1.1" && exit 1)
+	@test -f dist/windows/Sheriff.SuperClient.Cpp-windows.zip
+	@test -f dist/api/Sheriff.SuperClient.Api
+	@gh release upload "$(TAG)" dist/windows/Sheriff.SuperClient.Cpp-windows.zip dist/api/Sheriff.SuperClient.Api --repo scriptmaster/super.client --clobber
