@@ -1,0 +1,67 @@
+:root {
+  --sc-black: #000000;
+  --sc-panel: #121212;
+  --sc-accent: #78b4ff;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--sc-black);
+  color: #e8f0ed;
+}
+
+.sc-screen {
+  min-height: 100dvh;
+  display: none;
+  background: var(--sc-black);
+}
+
+.sc-screen.active {
+  display: block;
+}
+
+.sc-splash-stage,
+.sc-menu-stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.sc-logo-panel {
+  width: min(840px, 92vw);
+  height: 180px;
+  background: #1c1c1c;
+  border-left: 12px solid var(--sc-accent);
+  border-radius: 8px;
+}
+
+.sc-progress {
+  width: min(840px, 92vw);
+  height: 8px;
+  margin-top: 2rem;
+  background: #282828;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sc-progress > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--sc-accent);
+  transition: width 0.2s linear;
+}
+
+.sc-video-stage {
+  min-height: 280px;
+  background: #080808;
+  border: 1px solid #303030;
+  border-radius: 8px;
+}
+
+.sc-muted {
+  color: #8aa39a;
+}

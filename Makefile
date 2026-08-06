@@ -9,9 +9,10 @@ deps:
 	@sudo apt-get update -qq
 	@sudo apt-get install -y -qq build-essential g++-13 libstdc++-13-dev libasound2-dev libpulse-dev libudev-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libdrm-dev libgbm-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libxkbcommon-dev libdecor-0-dev
 
-install: deps
+install:
 	@command -v cmake >/dev/null
 	@command -v go >/dev/null
+	@command -v g++ >/dev/null
 	@$(MAKE) -C src/Sheriff.SuperClient.Api mod-download
 
 lint:
@@ -25,7 +26,9 @@ verify:
 	@test -d src/Sheriff.SuperClient.Cpp
 	@test -d src/Sheriff.SuperClient.Lib
 	@test -d src/Sheriff.SuperClient.Api
+	@test -d src/.PWA
 	@test -f src/Sheriff.SuperClient.Cpp/NuGet.Config
+	@test -f src/.PWA/index.html
 	@echo "super.client workspace verified"
 
 build: build-all
