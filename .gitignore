@@ -1,0 +1,11 @@
+bin/
+build/
+build-*/
+*.o
+*.a
+*.obj
+*.exe
+.DS_Store
+.idea/
+.vscode/
+cmake-build-*/

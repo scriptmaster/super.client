@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Sheriff.SuperClient.Pwa</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="https://css.msheriff.com/static/emerald-v2.min.css" />
+    <link rel="stylesheet" href="https://css.msheriff.com/static/emerald-showcase-theme.min.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <script src="https://js.msheriff.com/sheriff.http.js" defer></script>
+    <script type="module" src="./js/app.js" defer></script>
+  </head>
+  <body class="container-fluid">
+    <main id="screen-splash" class="sc-screen active" aria-label="Splash screen">
+      <section class="sc-splash-stage">
+        <div>
+          <div class="sc-logo-panel" aria-hidden="true"></div>
+          <div class="sc-progress" aria-label="Loading">
+            <span id="splash-progress"></span>
+          </div>
+          <p class="sc-muted" style="margin-top:1rem;">Sheriff.SuperClient · PWA</p>
+        </div>
+      </section>
+    </main>
+
+    <section id="screen-menu" class="sc-screen" aria-label="Menu screen">
+      <div class="sc-menu-stage">
+        <div style="width:min(1080px,96vw);">
+          <div id="menu-mount"></div>
+          <div class="sc-video-stage" style="margin-top:1.5rem;" aria-label="Video stage"></div>
+          <div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+            <button id="install-button" class="btn btn-primary" type="button" hidden>
+              Install app
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
